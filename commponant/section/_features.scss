@@ -1,0 +1,48 @@
+@use "../responsive" as *;
+.features {
+  background-color: #f7f7f8;
+  padding: 4rem 0 5rem;
+
+  .features__content {
+    display: flex;
+    align-items: center;
+    gap: 7rem;
+    > * {
+      flex: 1;
+    }
+    .features__text {
+      .features__text-header {
+        padding-left: 0;
+        .features__text-title {
+          font-weight: var(--font-weight-medium);
+          font-size: var(--font-size-35px);
+          line-height: 3.125rem;
+        }
+      }
+      .features__text-explain {
+        line-height: 1.875rem;
+        color: var(--alt-color);
+      }
+      @include respond-to(minimize-mobile) {
+        text-align: center;
+      }
+    }
+    .features__list {
+      padding-left: 0;
+      line-height: 3;
+      .features__list-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      @include respond-to(minimize-mobile) {
+        padding: 1rem 3rem;
+      }
+    }
+    @include respond-to(mobile) {
+      .features__iamge {
+        display: none;
+      }
+    }
+  }
+}

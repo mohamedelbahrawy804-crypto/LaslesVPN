@@ -1,0 +1,107 @@
+@use "../responsive" as *;
+.about {
+  margin-top: 80px;
+  padding-bottom: 1.8rem;
+
+  @include respond-to(tablet) {
+    padding: 0rem 1rem;
+  }
+  .about_top {
+    display: flex;
+    align-items: center;
+    > * {
+      flex: 1;
+    }
+
+    .about__text {
+      .about__title .about__title-txt {
+        font-size: var(--font-size-50px);
+        line-height: 4.357rem;
+        font-weight: var(--font-weight-medium);
+        @include respond-to(tablet) {
+          font-size: var(--font-size-40px);
+        }
+      }
+      .about__text-explain {
+        line-height: 1.875rem;
+        color: var(--alt-color);
+      }
+      .about__button {
+        font-weight: var(--font-weight-bold);
+        background-color: var(--main-color);
+        color: var(--white-color);
+        box-shadow: 0px 30px 37px var(--main-color-shadow);
+        padding: 1rem;
+        padding: 1.13rem 5.6rem;
+        display: inline-block;
+        border-radius: 0.625rem;
+        margin-top: 50px;
+      }
+      @include respond-to(mobile){
+        text-align: center;
+      }
+    }
+  }
+  .about__image{
+    @include respond-to(mobile){
+      display: none;
+    }
+  }
+}
+
+/*section two about details*/
+.about__details {
+  margin-top: 175px;
+  padding-bottom: 2rem;
+    @include respond-to(minimize-mobile) {
+        display: none;
+      }
+}
+.about__details .about__details-list,
+.about__details .about__details-list .about__details-item {
+  display: flex;
+  align-items: center;
+}
+.about__details .about__details-list {
+  justify-content: space-around;
+  padding: 0;
+
+  .about__details-item {
+    gap: 36px;
+    position: relative;
+    &:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      right: -129px;
+      transform-origin: center;
+      border: 2px solid var(--Lavender-Gray);
+      height: 125.573486328125px;
+      @include respond-to(miniTablet){
+        right: -70px;
+      }
+    }
+    .about__details-item-icon .icon {
+      background-color: var(--very-Light-Pink);
+      color: var(--main-color);
+      width: 55px;
+      height: 55px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 70px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+    }
+    .about__details-item-detail {
+      line-height: 1.875rem;
+      .item-details__number {
+        font-weight: var(--font-weight-bold);
+        font-size: 1.5625rem;
+      }
+      span {
+        font-size: 1.25rem;
+        color: var(--alt-color);
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+@use "../responsive" as *;
+.maps {
+  padding: 5rem 0;
+  .maps__content {
+    .maps__platforms {
+      .maps_list {
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        padding: 4rem 0 0;
+      }
+    }
+  }
+}

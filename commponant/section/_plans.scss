@@ -1,0 +1,99 @@
+@use "../responsive" as *;
+.plans {
+  background-color: #fbfbfb;
+  padding: 5rem 0;
+  .plans__content {
+    display: grid;
+    grid-template-columns: repeat(3, 330px);
+    justify-content: space-between;
+    @include respond-to(miniTablet) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 400px));
+      justify-content: center;
+      gap: 20px;
+    }
+    .card {
+      height: 760px;
+      text-align: center;
+      border: 2px solid #dddddd;
+      border-radius: 10px;
+      transition: var(--main-transition);
+      position: relative;
+      &:has(a:hover) {
+        border-color: var(--main-color);
+      }
+      .card__image {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.875rem;
+        margin: 79px 0 32px;
+        .card__img-caption {
+          font-size: var(--font-size-18px);
+          font-weight: var(--font-weight-medium);
+        }
+      }
+      .card__list {
+        align-items: baseline;
+        display: flex;
+        flex-direction: column;
+        line-height: 3;
+        margin-left: 70px;
+        padding: 0;
+        .card__item {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          gap: 1.25rem;
+          .card__adv {
+            font-size: var(--font-size-14px);
+            color: var(--alt-color);
+          }
+        }
+      }
+      .card__price {
+        position: absolute;
+        bottom: 50px;
+        left: 50%;
+        transform: translateX(-50%);
+        .card__price-source {
+          width: fit-content;
+          margin: 0 auto;
+          position: relative;
+          &:not(:first-child)::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: red;
+          }
+          .card__real-price {
+            font-size: var(--font-size-25px);
+            font-weight: var(--font-weight-medium);
+            color: var(--dark-navy-blue);
+            span {
+              color: var(--alt-color);
+              font-weight: var(--font-weight-normal);
+            }
+          }
+        }
+        .card__selectBtn {
+          margin-top: 25px;
+          a {
+            padding: 0.796rem 4.0679rem;
+            color: var(--main-color);
+            border-radius: 50px;
+            border: 2px solid var(--main-color);
+            box-shadow: 0 8px 19px #f538384f;
+            transition: var(--main-transition);
+            &:hover {
+              background-color: var(--main-color);
+              border: none;
+              color: var(--white-color);
+            }
+          }
+        }
+      }
+    }
+  }
+}
